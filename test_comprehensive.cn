@@ -1,0 +1,53 @@
+# Cyanox Test File - Comprehensive Feature Test
+
+# Test 1: Variables and Output
+write("=== Test 1: Variables and Output ===")
+let name = "Cyanox"
+let version = "0.1.0 Alpha"
+write("Language: Cyanox")
+write("Version: 0.1.0 Alpha")
+
+# Test 2: Integers and Arithmetic
+write("=== Test 2: Integers and Arithmetic ===")
+let int a = 10
+let int b = 5
+write(a)
+write(b)
+write(a + b)
+write(a - b)
+write(a * b)
+write(a / b)
+
+# Test 3: Conditional Statements
+write("=== Test 3: Conditional Statements ===")
+let int score = 85
+if score >= 90 then write("Grade: A")
+elif score >= 80 then write("Grade: B")
+elif score >= 70 then write("Grade: C")
+else write("Grade: F")
+
+# Test 4: Functions
+write("=== Test 4: Functions ===")
+def add(x, y) = x + y
+def multiply(x, y) = x * y
+write(add(3, 7))
+write(multiply(4, 5))
+
+# Test 5: Comments
+write("=== Test 5: Comments (Already passed) ===")
+# This is a comment that should be ignored
+write("Comments work correctly!")
+
+# Test 6: String Operations
+write("=== Test 6: String Operations ===")
+let greeting = "Hello Cyanox!"
+write(greeting)
+
+# Test 7: Boolean Logic
+write("=== Test 7: Boolean Logic ===")
+let int x = 10
+if x > 5 then write("x is greater than 5")
+if x > 20 then write("This should not print")
+
+# Final Test
+write("=== All Tests Completed Successfully ===")

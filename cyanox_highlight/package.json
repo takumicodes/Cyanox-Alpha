@@ -1,0 +1,67 @@
+{
+  "name": "cyanox-syntax",
+  "displayName": "Cyanox Syntax Highlighter",
+  "description": "Syntax highlighting and runner for the Cyanox programming language. Requires cyanox-lang CLI.",
+  "version": "0.1.0",
+  "publisher": "cyancode",
+  "author": "Cyan Code",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/cyanox"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/cyanox/issues"
+  },
+  "keywords": [
+    "cyanox",
+    "language",
+    "syntax",
+    "highlighting",
+    "programming"
+  ],
+  "main": "./extension.js",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cyanox.runFile",
+        "title": "Run Cyanox File",
+        "category": "Cyanox",
+        "icon": {
+          "light": "resources/run-light.svg",
+          "dark": "resources/run-dark.svg"
+        }
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "cyanox.runFile",
+          "when": "editorTextFocus && (resourceExtname == .cn || editorLangId == cyanox)",
+          "group": "navigation"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "cyanox",
+        "aliases": ["Cyanox", "cyanox"],
+        "extensions": [".cn"],
+        "configuration": "language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cyanox",
+        "scopeName": "source.cyanox",
+        "path": "syntaxes/cyanox.tmLanguage.json"
+      }
+    ]
+  }
+}

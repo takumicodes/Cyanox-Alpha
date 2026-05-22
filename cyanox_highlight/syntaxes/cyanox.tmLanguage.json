@@ -1,0 +1,77 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vscode-textmate/master/grammar.schema.json",
+  "name": "Cyanox",
+  "scopeName": "source.cyanox",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.cn",
+      "match": "#.*$"
+    },
+    {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.cn",
+      "beginCaptures": {
+        "0": {"name": "punctuation.definition.string.begin.cn"}
+      },
+      "endCaptures": {
+        "0": {"name": "punctuation.definition.string.end.cn"}
+      }
+    },
+    {
+      "name": "keyword.control.cn",
+      "match": "\\b(let|def)\\b"
+    },
+    {
+      "name": "storage.type.cn",
+      "match": "\\bint\\b"
+    },
+    {
+      "name": "keyword.control.if.cn",
+      "match": "\\b(if|elif|else|then)\\b"
+    },
+    {
+      "name": "keyword.operator.not.cn",
+      "match": "\\bnot\\b"
+    },
+    {
+      "name": "support.function.write.cn",
+      "match": "\\bwrite(?=\\s*\\()"
+    },
+    {
+      "name": "support.function.input.cn",
+      "match": "\\binput(?=\\s*\\()"
+    },
+    {
+      "name": "support.speak.ai.cn",
+      "match": "\\bspeak\\b"
+    },
+    {
+      "name": "variable.other.assignment.cn",
+      "match": "\\blet\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {"name": "variable.other.cn"}
+      }
+    },
+    {
+      "name": "entity.name.function.cn",
+      "match": "\\bdef\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {"name": "entity.name.function.cn"}
+      }
+    },
+    {
+      "name": "entity.name.function.call.cn",
+      "match": "\\b(?!write\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()"
+    },
+    {
+      "name": "keyword.operator.arithmetic.cn",
+      "match": "[+\\-*/%=<>!]+"
+    },
+    {
+      "name": "constant.numeric.cn",
+      "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    }
+  ],
+  "repository": {}
+}

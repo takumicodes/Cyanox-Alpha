@@ -1,0 +1,7 @@
+Day1 - Starting making it. Added **write** function.
+Day2 - Added mathematical functions.
+Day3 - Added synatx, color grading and variables.
+Day4 - Making a simple calculator in Cyanox.
+Day5 - Making a simple chatbot in Cyanox.
+Day6 - I added speak() function in Cyanox.
+Day7 - I made it public for testing.
