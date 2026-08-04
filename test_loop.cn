@@ -1,0 +1,46 @@
+write("JUST A LOOP")
+# it is not very nice looking, but it works.
+# realistically, it only needs syntax sugar.
+# since normal for loop (pseudo code)
+# for i from 1 to 10 write(i)
+# can be rewriten as
+let int i = 0
+loop:
+  let int i = i + 1
+  if i>=10 then break
+  write(i)
+end
+
+
+# also we can nest them
+let int x = 0
+write("NESTED LOOP")
+
+loop:
+  let int x = x + 1
+  if x>10 then break
+  let int y = 0
+  loop:
+    let int y = y + 1
+    if y>10 then break
+    write(x, y)
+  end
+end
+
+# Fibonnacchi since its the usual check.
+write("FIB")
+
+let int a = 1
+let int b = 1
+let int c = 1
+
+let int i = 0
+
+loop: let int i = i + 1
+  if i>10 then break
+  let int c = a+b
+  let int a = b
+  let int b = c
+  write(a)
+end
+

@@ -33,6 +33,12 @@ class CyanoxInterpreter:
         if code.startswith("else"):
             return self._parse_else(code)
 
+        if code.startswith("loop"):
+            return self._parse_loop(code)
+
+        if code.startswith("break"):
+            return ("break", "the loop")
+
         if code.startswith("write(") and code.endswith(")"):
             expr = code[6:-1].strip()
             return ("write", expr)
@@ -120,6 +126,14 @@ class CyanoxInterpreter:
             raise CyanoxRuntimeError("Invalid else syntax")
         return ("else", action)
 
+    def _parse_loop(self, code):
+        action = code[4:].strip()
+        if action.startswith(":"):
+            action = action[1:].strip()
+        if not action:
+            return ("loop", "")
+        return ("loop", action)
+
     def execute(self, program_lines):
         index = 0
         while index < len(program_lines):
@@ -142,14 +156,27 @@ class CyanoxInterpreter:
                     else:
                         break
                     index += 1
-                self._execute_if_group(group_lines)
+                ret = self._execute_if_group(group_lines)
+                if ret == "break":
+                    return ret
                 continue
-
             statement = self.parse(line)
             if statement is None:
                 index += 1
                 continue
             op = statement[0]
+            if op == "loop":
+                group_lines = []
+                while index < len(program_lines):
+                    next_line = program_lines[index].strip()
+                    if next_line.startswith("end"):
+                        break
+                    index += 1
+                    group_lines.append(next_line)
+                self._execute_loop_group(group_lines)
+                continue
+            if op == "break":
+                return "break"
             if op == "let":
                 _, name, expr, var_type = statement
                 value = self.eval_expr(expr)
@@ -203,11 +230,18 @@ class CyanoxInterpreter:
                 if invert:
                     result = not result
                 if result:
-                    self.execute([action])
-                    return
+                    return self.execute([action])
             elif op == "else":
                 _, action = statement
-                self.execute([action])
+                return self.execute([action])
+
+    def _execute_loop_group(self, group_lines):
+        group_lines[0] = self.parse(group_lines[0])[1]
+        while True:
+            if len(group_lines) < 1:
+                return
+            ret = self.execute(group_lines)
+            if ret == "break":
                 return
 
     def eval_expr(self, expr_text, local_vars=None):
@@ -357,3 +391,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
